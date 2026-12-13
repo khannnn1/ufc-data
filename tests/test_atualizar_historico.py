@@ -126,3 +126,16 @@ def test_modo_normal_traz_so_os_eventos_novos(tmp_path, sem_espera):
                            arquivo_resumo=arq["bruto_resumo"], arquivo_round=arq["bruto_round"])
     novos = atualizar(tmp_path, exportar_site=False, driver=navegador)
     assert [e["url"] for e in novos] == ["E3"]
+
+
+def test_evento_sem_nenhuma_luta_lida_falha(tmp_path, sem_espera):
+    # o site mudou o HTML do evento e nenhuma luta foi encontrada: não pode terminar como "nenhum evento novo"
+    arq = caminhos(tmp_path)
+    (tmp_path / "raw").mkdir()
+    (tmp_path / "processed").mkdir()
+    navegador = NavegadorFalso()
+    extrair_varios_eventos([{"nome": "UFC Base", "url": "E2"}], navegador,
+                           arquivo_resumo=arq["bruto_resumo"], arquivo_round=arq["bruto_round"])
+    navegador.paginas["E3"] = navegador.paginas["E3"].replace("data-link", "data-outro")
+    with pytest.raises(RuntimeError, match="Nenhuma luta coletada em UFC Novo"):
+        atualizar(tmp_path, exportar_site=False, driver=navegador)

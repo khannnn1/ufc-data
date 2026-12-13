@@ -272,6 +272,12 @@ def atualizar(pasta_dados=RAIZ / "data", exportar_site=True, max_paginas=10, dri
         if novos:
             extrair_varios_eventos(novos, driver, arquivo_resumo=arq["bruto_resumo"], arquivo_round=arq["bruto_round"])
         urls_atuais = list(dict.fromkeys(pd.read_csv(arq["bruto_resumo"], low_memory=False)["Event_URL"]))
+        sem_lutas = [e for e in novos if e["url"] not in set(urls_atuais)]
+        if sem_lutas:
+            # Sem isto, um evento sem nenhuma luta lida (ex.: o site mudou o HTML) passava em silêncio
+            # e a publicação terminava com "Nenhum evento novo", com código 0.
+            raise RuntimeError("Nenhuma luta coletada em " + ", ".join(f"{e['nome']} ({e['data']})" for e in sem_lutas)
+                               + ": a página do evento mudou ou não carregou.")
         completar_lutas_evento(urls_atuais, driver, arq["lutas_evento"])
         bruto_atual = pd.read_csv(arq["bruto_resumo"], low_memory=False)
         nomes = dict(zip(bruto_atual["Event_URL"], bruto_atual["Event_Name"]))
