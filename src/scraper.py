@@ -200,6 +200,19 @@ def extrair_urls_evento(url_evento, driver):
 ICONES_PERFORMANCE = {"perf.png", "sub.png", "ko.png"}  # sub/ko: nomes antigos do bônus de performance
 
 
+def nome_do_icone(src):
+    """"belt.png" a partir do src do ícone; desde 2026-12 o arquivo tem um hash ("/static/img/belt.667745c3d6ce.png")."""
+    arquivo = src.rsplit("/", 1)[-1].split("?", 1)[0].lower()
+    partes = arquivo.split(".")
+    return f"{partes[0]}.{partes[-1]}" if len(partes) > 1 else arquivo
+
+
+def _coluna(cabecalho, nome):
+    """Índice da coluna pelo título, sem diferenciar maiúsculas ("Weight class" virou "Weight Class" em 2026-12)."""
+    titulos = [t.strip().lower() for t in cabecalho]
+    return titulos.index(nome.lower())
+
+
 def extrair_lutas_da_pagina_evento(html_evento):
     """Lutadores, categoria de peso, disputa de cinturão e bônus de cada luta, lidos da página do evento.
 
@@ -209,8 +222,8 @@ def extrair_lutas_da_pagina_evento(html_evento):
     """
     soup = BeautifulSoup(html_evento, "html.parser")
     cabecalho = [th.get_text(strip=True) for th in soup.select("thead th")]
-    coluna = cabecalho.index("Weight class")
-    coluna_lutadores = cabecalho.index("Fighter")
+    coluna = _coluna(cabecalho, "Weight class")
+    coluna_lutadores = _coluna(cabecalho, "Fighter")
 
     lutas = []
     for linha in soup.find_all("tr", class_="b-fight-details__table-row"):
@@ -218,7 +231,7 @@ def extrair_lutas_da_pagina_evento(html_evento):
         if not link:
             continue
         celula = linha.find_all("td")[coluna]
-        icones = {img["src"].rsplit("/", 1)[-1] for img in celula.find_all("img")}
+        icones = {nome_do_icone(img["src"]) for img in celula.find_all("img") if img.get("src")}
         lutador_1, lutador_2 = linha.find_all("td")[coluna_lutadores].find_all("a")
         lutas.append({
             "Fight_URL": link,
