@@ -83,6 +83,13 @@ def test_links_relativos_do_site_novo_viram_o_formato_da_base():
     assert primeira["Fighter_1_URL"] == "http://ufcstats.com/fighter-details/bbb2"
 
 
+def test_linhas_de_luta_com_data_href():
+    # desde 2026-12 a página do evento usa data-href (relativo) no lugar de data-link
+    evento = PAGINA_EVENTO.replace('data-link="http://ufc/luta-1"', 'data-href="/fight-details/87d213d3fe0bfe05"')
+    lutas = extrair_lutas_da_pagina_evento(evento)
+    assert [l["Fight_URL"] for l in lutas] == ["http://ufcstats.com/fight-details/87d213d3fe0bfe05", "http://ufc/luta-2"]
+
+
 def test_extrair_tabela_por_lutador_separa_os_dois_paragrafos_de_cada_celula():
     # O ufcstats põe os dois lutadores na mesma célula (um <p> cada): por isso não dá para usar pd.read_html
     html = """

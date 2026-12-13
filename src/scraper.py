@@ -33,6 +33,14 @@ def url_canonica(href):
     return BASE_UFCSTATS + caminho + (f"?{partes.query}" if partes.query else "")
 
 
+def link_da_luta(linha):
+    """Link da luta numa linha da tabela do evento (formato da base), ou None se a linha não for de luta.
+
+    O link vinha em `data-link`; desde 2026-12 o ufcstats usa `data-href` (relativo). Lê os dois."""
+    href = linha.get("data-href") or linha.get("data-link")
+    return url_canonica(href) if href else None
+
+
 def criar_driver(headless=False):
     """Cria e configura uma instância do Chrome controlada pelo Selenium.
 
@@ -186,7 +194,7 @@ def extrair_urls_evento(url_evento, driver):
     soup_evento = BeautifulSoup(html_evento, "html.parser")
 
     linhas_luta = soup_evento.find_all("tr", class_="b-fight-details__table-row")
-    return [url_canonica(linha["data-link"]) for linha in linhas_luta if linha.has_attr("data-link")]
+    return [link for link in map(link_da_luta, linhas_luta) if link]
 
 
 ICONES_PERFORMANCE = {"perf.png", "sub.png", "ko.png"}  # sub/ko: nomes antigos do bônus de performance
@@ -206,13 +214,14 @@ def extrair_lutas_da_pagina_evento(html_evento):
 
     lutas = []
     for linha in soup.find_all("tr", class_="b-fight-details__table-row"):
-        if not linha.has_attr("data-link"):
+        link = link_da_luta(linha)
+        if not link:
             continue
         celula = linha.find_all("td")[coluna]
         icones = {img["src"].rsplit("/", 1)[-1] for img in celula.find_all("img")}
         lutador_1, lutador_2 = linha.find_all("td")[coluna_lutadores].find_all("a")
         lutas.append({
-            "Fight_URL": url_canonica(linha["data-link"]),
+            "Fight_URL": link,
             "Fighter_1": lutador_1.get_text(strip=True), "Fighter_1_URL": url_canonica(lutador_1["href"]),
             "Fighter_2": lutador_2.get_text(strip=True), "Fighter_2_URL": url_canonica(lutador_2["href"]),
             "Weight_Class": celula.get_text(strip=True),
