@@ -3,7 +3,7 @@
 from bs4 import BeautifulSoup
 
 from src.scraper import (extrair_eventos_da_pagina, extrair_lutas_da_pagina_evento, extrair_tabela_por_lutador,
-                         url_canonica)
+                         nome_do_icone, url_canonica)
 
 PAGINA_EVENTO = """
 <table>
@@ -88,6 +88,20 @@ def test_linhas_de_luta_com_data_href():
     evento = PAGINA_EVENTO.replace('data-link="http://ufc/luta-1"', 'data-href="/fight-details/87d213d3fe0bfe05"')
     lutas = extrair_lutas_da_pagina_evento(evento)
     assert [l["Fight_URL"] for l in lutas] == ["http://ufcstats.com/fight-details/87d213d3fe0bfe05", "http://ufc/luta-2"]
+
+
+def test_pagina_do_evento_no_formato_de_2026_12():
+    # cabeçalho "Weight Class" (C maiúsculo) e ícones com hash no nome do arquivo
+    evento = (PAGINA_EVENTO.replace("<th>Weight class</th>", "<th>Weight Class</th>")
+              .replace('src="http://ufc/img/belt.png"', 'src="/static/img/belt.667745c3d6ce.png"')
+              .replace('src="/img/fight.png"', 'src="/static/img/fight.1a2b3c4d5e6f.png"')
+              .replace('src="http://ufc/img/ko.png"', 'src="/static/img/perf.60f088ccf1de.png"'))
+    primeira, segunda = extrair_lutas_da_pagina_evento(evento)
+    assert (primeira["Weight_Class"], primeira["Title_Bout"], primeira["Fight_Bonus"], primeira["Perf_Bonus"]) == \
+        ("Lightweight", 1, 1, 0)
+    assert (segunda["Title_Bout"], segunda["Fight_Bonus"], segunda["Perf_Bonus"]) == (0, 0, 1)
+    assert nome_do_icone("/static/img/belt.667745c3d6ce.png") == "belt.png"
+    assert nome_do_icone("http://ufc/img/belt.png") == "belt.png"
 
 
 def test_extrair_tabela_por_lutador_separa_os_dois_paragrafos_de_cada_celula():

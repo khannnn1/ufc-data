@@ -105,6 +105,8 @@ Definido em `src/visualizacao.py`:
     fixados manualmente no código.
 - Página de evento: lutas em `tr.b-fight-details__table-row`, URL da luta no
   atributo `data-link` (não é um `<a href>`); desde 2026-12 é `data-href` relativo: `link_da_luta` lê os dois.
+  Também desde 2026-12: cabeçalho "Weight Class" (C maiúsculo; `_coluna` ignora maiúsculas) e ícones com hash
+  (`belt.667745c3d6ce.png`; `nome_do_icone` tira o hash).
   Evento novo sem nenhuma luta lida faz `atualizar` levantar RuntimeError (antes passava como "nenhum evento novo").
 - Listagem de eventos: `a.b-link.b-link_style_black`; paginação simples via
   `?page=N` na URL (sem JavaScript)
@@ -159,7 +161,7 @@ Definido em `src/visualizacao.py`:
   (Jon Jones usa o headshot de 2024-11; o de 2025-10 corta a cabeça).
 
 ## Testes
-`python -m pytest` na raiz (108 testes, ~6 s, sem rede e sem data/). `tests/conftest.py`
+`python -m pytest` na raiz (109 testes, ~6 s, sem rede e sem data/). `tests/conftest.py`
 tem um mini-dataset sintético (3 lutas, 2 eventos, 4 lutadores) no formato dos CSVs
 limpos; `test_atualizar_historico.py` roda `atualizar(historico=True)` com um navegador falso; `test_banco_sql.py` monta o SQLite em memória com o `schema.sql` real (FK ligada)
 e roda TODAS as consultas nomeadas, então consulta nova já é testada contra o schema.
