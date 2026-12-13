@@ -3,6 +3,7 @@
 import time
 import os
 from datetime import datetime
+from urllib.parse import urlsplit
 
 import pandas as pd
 from bs4 import BeautifulSoup
@@ -11,6 +12,25 @@ from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
+
+
+BASE_UFCSTATS = "http://ufcstats.com"
+
+
+def url_canonica(href):
+    """Link do ufcstats no formato da base: "http://ufcstats.com/<caminho>".
+
+    Desde 2026-11-27 o site redireciona para https://www.ufcstats.com e a listagem traz links relativos
+    ("/event-details/<id>"). A base (CSVs, lutas.json, FOTOS_MANUAIS) guarda o formato antigo, e é por ele
+    que eventos, lutas e lutadores já coletados são reconhecidos: todo link lido do HTML passa por aqui."""
+    if not href:
+        return href
+    partes = urlsplit(href.strip())
+    relativo = not partes.netloc and partes.path.startswith("/")
+    if not (relativo or "ufcstats.com" in partes.netloc):
+        return href.strip()  # link de outro site (ou sem caminho absoluto): fica como está
+    caminho = partes.path.rstrip("/") or "/"
+    return BASE_UFCSTATS + caminho + (f"?{partes.query}" if partes.query else "")
 
 
 def criar_driver(headless=False):
@@ -166,7 +186,7 @@ def extrair_urls_evento(url_evento, driver):
     soup_evento = BeautifulSoup(html_evento, "html.parser")
 
     linhas_luta = soup_evento.find_all("tr", class_="b-fight-details__table-row")
-    return [linha["data-link"] for linha in linhas_luta if linha.has_attr("data-link")]
+    return [url_canonica(linha["data-link"]) for linha in linhas_luta if linha.has_attr("data-link")]
 
 
 ICONES_PERFORMANCE = {"perf.png", "sub.png", "ko.png"}  # sub/ko: nomes antigos do bônus de performance
@@ -192,9 +212,9 @@ def extrair_lutas_da_pagina_evento(html_evento):
         icones = {img["src"].rsplit("/", 1)[-1] for img in celula.find_all("img")}
         lutador_1, lutador_2 = linha.find_all("td")[coluna_lutadores].find_all("a")
         lutas.append({
-            "Fight_URL": linha["data-link"],
-            "Fighter_1": lutador_1.get_text(strip=True), "Fighter_1_URL": lutador_1["href"],
-            "Fighter_2": lutador_2.get_text(strip=True), "Fighter_2_URL": lutador_2["href"],
+            "Fight_URL": url_canonica(linha["data-link"]),
+            "Fighter_1": lutador_1.get_text(strip=True), "Fighter_1_URL": url_canonica(lutador_1["href"]),
+            "Fighter_2": lutador_2.get_text(strip=True), "Fighter_2_URL": url_canonica(lutador_2["href"]),
             "Weight_Class": celula.get_text(strip=True),
             "Title_Bout": int("belt.png" in icones),
             "Fight_Bonus": int("fight.png" in icones),
@@ -325,7 +345,7 @@ def extrair_eventos_da_pagina(html_pagina):
         if span_data:
             # ex.: "September 19, 2026"
             data = datetime.strptime(span_data.get_text(strip=True), "%B %d, %Y").date().isoformat()
-        eventos.append({"nome": link.text.strip(), "url": link["href"], "data": data})
+        eventos.append({"nome": link.text.strip(), "url": url_canonica(link["href"]), "data": data})
     return eventos
 
 
