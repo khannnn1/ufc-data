@@ -107,6 +107,10 @@ Definido em `src/visualizacao.py`:
   atributo `data-link` (não é um `<a href>`)
 - Listagem de eventos: `a.b-link.b-link_style_black`; paginação simples via
   `?page=N` na URL (sem JavaScript)
+- Desde 2026-11-27 o site redireciona para `https://www.ufcstats.com` e os links vêm RELATIVOS
+  (`/event-details/<id>`). A base guarda `http://ufcstats.com/<caminho>`: todo link lido do HTML passa por
+  `url_canonica` (scraper.py). Sem isso nenhum evento da listagem bate com a base e a atualização para com
+  "Nenhum evento da base apareceu em 10 páginas" (a publicação ficou parada de 27/11 a 13/12).
 - Loops de coleta em lote sempre com `try/except` por item, para não
   interromper tudo por uma falha isolada. `extrair_varios_eventos` salva
   incrementalmente em CSV (`mode="a"`) para resistir a quedas de internet.
@@ -154,7 +158,7 @@ Definido em `src/visualizacao.py`:
   (Jon Jones usa o headshot de 2024-11; o de 2025-10 corta a cabeça).
 
 ## Testes
-`python -m pytest` na raiz (95 testes, ~6 s, sem rede e sem data/). `tests/conftest.py`
+`python -m pytest` na raiz (106 testes, ~6 s, sem rede e sem data/). `tests/conftest.py`
 tem um mini-dataset sintético (3 lutas, 2 eventos, 4 lutadores) no formato dos CSVs
 limpos; `test_atualizar_historico.py` roda `atualizar(historico=True)` com um navegador falso; `test_banco_sql.py` monta o SQLite em memória com o `schema.sql` real (FK ligada)
 e roda TODAS as consultas nomeadas, então consulta nova já é testada contra o schema.

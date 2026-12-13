@@ -2,7 +2,8 @@
 
 from bs4 import BeautifulSoup
 
-from src.scraper import extrair_eventos_da_pagina, extrair_lutas_da_pagina_evento, extrair_tabela_por_lutador
+from src.scraper import (extrair_eventos_da_pagina, extrair_lutas_da_pagina_evento, extrair_tabela_por_lutador,
+                         url_canonica)
 
 PAGINA_EVENTO = """
 <table>
@@ -54,6 +55,32 @@ def test_extrair_eventos_da_pagina_le_nome_url_e_data():
     </table>"""
     assert extrair_eventos_da_pagina(html) == [
         {"nome": "UFC 331: A vs. B", "url": "http://ufc/evento-331", "data": "2026-09-19"}]
+
+
+def test_url_canonica_poe_links_no_formato_da_base():
+    base = "http://ufcstats.com/event-details/cbf69fa846c7e3ee"
+    for href in ("/event-details/cbf69fa846c7e3ee",
+                 "https://www.ufcstats.com/event-details/cbf69fa846c7e3ee", "https://ufcstats.com/event-details/cbf69fa846c7e3ee/",
+                 " http://www.ufcstats.com/event-details/cbf69fa846c7e3ee ", base):
+        assert url_canonica(href) == base
+    assert url_canonica("/statistics/events/completed?page=2") == "http://ufcstats.com/statistics/events/completed?page=2"
+    assert url_canonica("https://outro.site/x") == "https://outro.site/x"  # link de fora fica como está
+    assert url_canonica(None) is None
+
+
+def test_links_relativos_do_site_novo_viram_o_formato_da_base():
+    # desde 2026-11-27 a listagem e o evento trazem links relativos (o site foi para https://www.ufcstats.com)
+    listagem = """
+    <table><tr class="b-statistics__table-row"><td>
+      <a class="b-link b-link_style_black" href="/event-details/cbf69fa846c7e3ee">UFC Fight Night: X vs. Y</a>
+      <span class="b-statistics__date">November 21, 2026</span>
+    </td></tr></table>"""
+    assert extrair_eventos_da_pagina(listagem)[0]["url"] == "http://ufcstats.com/event-details/cbf69fa846c7e3ee"
+    evento = (PAGINA_EVENTO.replace('data-link="http://ufc/luta-1"', 'data-link="/fight-details/aaa1"')
+              .replace('href="http://ufc/lutador-a"', 'href="https://www.ufcstats.com/fighter-details/bbb2"'))
+    primeira = extrair_lutas_da_pagina_evento(evento)[0]
+    assert primeira["Fight_URL"] == "http://ufcstats.com/fight-details/aaa1"
+    assert primeira["Fighter_1_URL"] == "http://ufcstats.com/fighter-details/bbb2"
 
 
 def test_extrair_tabela_por_lutador_separa_os_dois_paragrafos_de_cada_celula():
