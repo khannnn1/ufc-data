@@ -127,7 +127,7 @@
 126;Stan Dorsainvil;175,3;193,0;Ortodoxo;2000-05-12;Completo
 127;Wes Schultz;182,9;195,6;Ortodoxo;1996-08-09;Finalizador
 128;Jackson McVey;193,0;195,6;Canhoto;1999-03-25;Completo
-129;Shanelle Dyer;167,6;165,1;Ortodoxo;2001-04-23;Completo
+129;Shanelle Dyer;167,6;165,1;Ortodoxo;2001-04-23;Striker
 130;Elise Reed;160,0;160,0;Ortodoxo;1992-12-05;Striker
 131;Islam Makhachev;177,8;177,8;Canhoto;1991-10-27;Wrestler
 132;Ian Machado Garry;190,5;188,0;Ortodoxo;1997-11-17;Striker
@@ -356,7 +356,7 @@
 355;Carlston Harris;182,9;193,0;Ortodoxo;1987-07-09;Completo
 356;YiSak Lee;182,9;182,9;Ortodoxo;2000-01-01;Completo
 357;Jose Souza;190,5;200,7;Ortodoxo;2002-05-23;Completo
-358;Cody Haddon;170,2;175,3;Ortodoxo;1998-09-08;Completo
+358;Cody Haddon;170,2;175,3;Ortodoxo;1998-09-08;Wrestler
 359;Luis Gurule;165,1;162,6;Ortodoxo;1993-11-16;Completo
 360;Angela Hill;160,0;162,6;Ortodoxo;1985-01-12;Completo
 361;Zhu Kangjie;167,6;177,8;Ortodoxo;1996-01-16;Completo
@@ -393,7 +393,7 @@
 392;Joaquin Buckley;177,8;193,0;Canhoto;1994-04-27;Completo
 393;Jeremy Stephens;175,3;180,3;Ortodoxo;1986-05-25;Completo
 394;Ateba Gautier;193,0;205,7;Troca de base;2002-04-10;Striker
-395;Yaroslav Amosov;182,9;190,5;Ortodoxo;1993-09-09;Completo
+395;Yaroslav Amosov;182,9;190,5;Ortodoxo;1993-09-09;Wrestler
 396;Grant Dawson;177,8;182,9;Troca de base;1994-02-20;Wrestler
 397;Jim Miller;172,7;180,3;Canhoto;1983-08-30;Finalizador
 398;Jared Gordon;175,3;172,7;Ortodoxo;1988-09-06;Wrestler
@@ -434,7 +434,7 @@
 433;Rodolfo Vieira;182,9;185,4;Ortodoxo;1989-09-25;Wrestler
 434;Sedriques Dumas;188,0;200,7;Ortodoxo;1995-08-06;Wrestler
 435;Mayra Bueno Silva;167,6;167,6;Ortodoxo;1991-08-22;Completo
-436;Michelle Montague;175,3;172,7;Canhoto;1993-11-25;Completo
+436;Michelle Montague;175,3;172,7;Canhoto;1993-11-25;Wrestler
 437;Jafel Filho;170,2;172,7;Ortodoxo;1993-05-05;Finalizador
 438;Francis Marshall;175,3;182,9;Ortodoxo;1999-03-03;Completo
 439;Lucas Brennan;177,8;182,9;Canhoto;2000-06-03;Completo
@@ -607,7 +607,7 @@
 606;ChangHo Lee;172,7;175,3;Ortodoxo;1994-05-09;Wrestler
 607;Montserrat Conejo Ruiz;152,4;154,9;Canhoto;1993-02-03;Completo
 608;Tom Aspinall;195,6;198,1;Ortodoxo;1993-04-11;Wrestler
-609;JunYong Park;177,8;185,4;Ortodoxo;1991-02-27;Completo
+609;JunYong Park;177,8;185,4;Ortodoxo;1991-02-27;Wrestler
 610;Hamdy Abdelwahab;188,0;182,9;Canhoto;1993-01-22;Wrestler
 611;Chris Barnett;175,3;190,5;Ortodoxo;1986-06-14;Striker
 612;Azat Maksum;170,2;177,8;Canhoto;1995-02-02;Wrestler
@@ -659,7 +659,7 @@
 658;Iasmin Lucindo;160,0;167,6;Ortodoxo;2002-01-08;Wrestler
 659;Toshiomi Kazama;170,2;175,3;Ortodoxo;1997-05-15;Finalizador
 660;Julija Stoliarenko;170,2;167,6;Ortodoxo;1993-04-08;Striker
-661;Elves Brener;177,8;182,9;Ortodoxo;1997-09-27;Striker
+661;Elves Brener;177,8;182,9;Ortodoxo;1997-09-27;Completo
 662;Elizeu Zaleski dos Santos;180,3;185,4;Ortodoxo;1986-12-11;Completo
 663;Rinya Nakamura;170,2;172,7;Canhoto;1995-03-23;Wrestler
 664;Nathan Fletcher;170,2;177,8;Ortodoxo;1998-01-03;Wrestler
@@ -2782,3 +2782,10 @@
 2781;Alik Lorenz;188,0;195,6;Ortodoxo;1997-01-25;Completo
 2782;Shoaib Yousaf;177,8;182,9;Ortodoxo;1995-08-07;Completo
 2783;John Mitchell;180,3;188,0;Ortodoxo;1995-07-21;Completo
+2784;Chris Ewert;185,4;190,5;Ortodoxo;1993-09-06;Completo
+2785;Quentin Pasley;193,0;198,1;Ortodoxo;2001-10-15;Completo
+2786;Roque Conceicao;165,1;172,7;Ortodoxo;1999-10-27;Completo
+2787;Akbar Abdullaev;175,3;177,8;Ortodoxo;1997-09-21;Completo
+2788;Ivan Gnizditskiy;188,0;188,0;Ortodoxo;1996-05-10;Completo
+2789;Modestino Rodrigues;190,5;195,6;Ortodoxo;2003-10-09;Completo
+2790;Anvarbek Daniyalbekov;188,0;193,0;Ortodoxo;1995-05-27;Completo
